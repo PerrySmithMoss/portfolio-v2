@@ -32,3 +32,22 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Scheduled maintenance
+
+Run `sh scripts/maintenance-check.sh` on the Node version in `.node-version` with
+Yarn 1.22.22. The same command runs in GitHub Actions and on the Mac worker.
+It lints, builds, starts the production build and checks the public projects
+page with fixture release metadata.
+
+Vercel supplies the Git SHA and immutable deployment host in
+`VERCEL_GIT_COMMIT_SHA` and `VERCEL_URL`. After a successful production
+deployment, GitHub Actions checks the public alias and the immutable deployment
+and publishes a commit status scoped to that deployment and its status ID.
+The Mac checks the same release independently.
+
+Portfolio uses manual merges. The Mac worker requires the GitHub Actions
+`verify` and `analyze` checks on the exact PR head before requesting the
+independent review. A human owns the merge decision. The deployment-specific
+status is evidence for the worker's production dashboard and is consumed by
+deployment ID and status ID on the active release's Git SHA.
