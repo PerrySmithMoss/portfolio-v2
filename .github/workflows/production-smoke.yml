@@ -1,4 +1,6 @@
 name: Production smoke
+# Portfolio merges are manual. The worker reads the deployment-specific status
+# on the active production SHA to verify the release shown on its dashboard.
 on:
   deployment_status:
   workflow_dispatch:

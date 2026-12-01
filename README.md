@@ -45,3 +45,9 @@ Vercel supplies the Git SHA and immutable deployment host in
 deployment, GitHub Actions checks the public alias and the immutable deployment
 and publishes a commit status scoped to that deployment and its status ID.
 The Mac checks the same release independently.
+
+Portfolio uses manual merges. The Mac worker requires the GitHub Actions
+`verify` and `analyze` checks on the exact PR head before requesting the
+independent review. A human owns the merge decision. The deployment-specific
+status is evidence for the worker's production dashboard and is consumed by
+deployment ID and status ID on the active release's Git SHA.
