@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { verifyDeployment } from "./production-smoke.mjs";
 
@@ -47,4 +49,12 @@ test("the production smoke rejects malformed release inputs before making a requ
   const unexpectedRequest = () => { throw Error("Unexpected request"); };
   await assert.rejects(verifyDeployment(production, revision, unexpectedRequest), /Unexpected deployment URL/);
   await assert.rejects(verifyDeployment(deployment, "abcd", unexpectedRequest), /full Git commit SHA/);
+});
+
+test("the hosted smoke command exits nonzero when the release input is invalid", () => {
+  const script = fileURLToPath(new URL("./production-smoke.mjs", import.meta.url));
+  const result = spawnSync(process.execPath, [script, deployment, "not-a-revision"], { encoding: "utf8" });
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /full Git commit SHA/);
+  assert.equal(result.stdout, "");
 });

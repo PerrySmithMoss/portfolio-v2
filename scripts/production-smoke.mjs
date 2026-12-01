@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 
 const publicOrigin = process.env.MAINTENANCE_PUBLIC_ORIGIN ?? "https://www.perrysmithmoss.com";
 const deploymentPattern = process.env.MAINTENANCE_DEPLOYMENT_PATTERN ??
@@ -31,7 +32,7 @@ export async function verifyDeployment(deploymentUrl, revision, request = fetch)
   return { result: "passed", revision, deploymentUrl, origin: publicOrigin };
 }
 
-if (import.meta.main) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   verifyDeployment(...process.argv.slice(2, 4)).then(
     (result) => console.log(JSON.stringify(result)),
     (error) => {
