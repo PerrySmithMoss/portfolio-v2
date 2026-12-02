@@ -57,6 +57,8 @@ jobs:
 
   smoke:
     needs: release
+    outputs:
+      probe: ${{ steps.probe.outcome }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -70,6 +72,7 @@ jobs:
         with:
           node-version-file: .node-version
       - name: Verify the public release against its Vercel deployment
+        id: probe
         env:
           DEPLOYMENT: ${{ needs.release.outputs.url }}
           REVISION: ${{ needs.release.outputs.sha }}
@@ -89,11 +92,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CONTEXT: ${{ needs.release.outputs.context }}
           REVISION: ${{ needs.release.outputs.sha }}
-          RESULT: ${{ needs.smoke.result }}
+          JOB: ${{ needs.smoke.result }}
+          PROBE: ${{ needs.smoke.outputs.probe }}
         run: |
-          state=failure
-          if [[ "$RESULT" == success ]]; then state=success; fi
+          case "$JOB/$PROBE" in
+            success/success|failure/failure) state="$PROBE" ;;
+            *) state=pending ;;
+          esac
           gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$REVISION" \
             -f context="$CONTEXT" -f state="$state" \
-            -f description="Public release smoke: $RESULT" \
+            -f description="Public release smoke: $state" \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
