@@ -24,12 +24,11 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       from: `"Perry Smith-Moss Portfolio" <${process.env.EMAIL_FROM}>`, // sender address
       to: process.env.EMAIL_TO as string, // list of receivers
       subject: "New portfolio message", // Subject line
-      html: `<div>
-        <h1>New portfolio message</h1>
-        <h3>From: ${contact.name}</h3>
-        <h3>Email: ${contact.email}</h3>
-        <h3>Message: ${contact.message}</h3>
-        </div>`,
+      text: `New portfolio message
+
+From: ${contact.name}
+Email: ${contact.email}
+Message: ${contact.message}`, 
     };
 
     const emailRes = await transporter
