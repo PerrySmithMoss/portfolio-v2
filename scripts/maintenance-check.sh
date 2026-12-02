@@ -7,6 +7,6 @@ export VERCEL_URL=portfolio-v2-vjzq-local-perrysmithmoss-projects.vercel.app
 
 yarn install --frozen-lockfile --non-interactive --network-timeout 60000
 yarn lint
-node --test scripts/production-smoke.test.mjs
+node --test scripts/production-smoke.test.mjs scripts/maintenance-workflow.test.mjs
 yarn build
 node --test scripts/local-smoke.test.mjs

@@ -10,3 +10,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 1
+    groups:
+      codeql:
+        patterns:
+          - "github/codeql-action*"
+      codeql-security:
+        applies-to: security-updates
+        patterns:
+          - "github/codeql-action*"
