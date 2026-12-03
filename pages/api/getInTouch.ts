@@ -1,4 +1,4 @@
-import { NextApiRequest, NextApiResponse } from "next";
+import type { NextApiRequest, NextApiResponse } from "next";
 import nodemailer from "nodemailer";
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
@@ -28,7 +28,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
 From: ${contact.name}
 Email: ${contact.email}
-Message: ${contact.message}`, 
+Message: ${contact.message}`,
     };
 
     const emailRes = await transporter
