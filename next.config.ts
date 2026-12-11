@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/assets/pdf/Perry-Smith-Moss-Senior-Full-Stack-Engineer-CV.pdf",
+        destination: "/assets/pdf/Perry-Smith-Moss-Full-Stack-Engineer-CV.pdf",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const revision = process.env.VERCEL_GIT_COMMIT_SHA;
     const deployment = process.env.VERCEL_URL;

@@ -7,6 +7,7 @@ import { useOnClickOutside } from "../../hooks/useOnClickOutside";
 import styles from "./Navbar.module.scss";
 
 const MotionLink = motion.create(Link);
+const CV_URL = "/assets/pdf/Perry-Smith-Moss-Full-Stack-Engineer-CV.pdf";
 
 interface NavbarProps {}
 
@@ -122,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
           <div>
             <motion.a
               className={styles.navbarButon}
-              href="/assets/pdf/Perry-Smith-Moss-Senior-Full-Stack-Engineer-CV.pdf"
+              href={CV_URL}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0 }}
@@ -168,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 </ol>
                 <a
                   className={styles.navbarMobileButon}
-                  href="/assets/pdf/Perry-Smith-Moss-Senior-Full-Stack-Engineer-CV.pdf"
+                  href={CV_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
