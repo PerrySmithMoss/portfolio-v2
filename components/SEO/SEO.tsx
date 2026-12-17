@@ -20,9 +20,9 @@ interface SEOProps {
 }
 
 export const SEO: React.FC<SEOProps> = ({
-  metaTitle = "Perry Smith-Moss | Software engineer",
-  metaDescription = "I’m Perry Smith-Moss, a software engineer building Vordian, a tool for fitness coaches. Explore my projects, experience and writing.",
-  metaKeywords = "perrysmithmoss, Perry Smith-Moss, Web Developer, Software Developer, Software Engineer, Web Development, Developer Portfolio, Portfolio",
+  metaTitle = "Perry Smith-Moss | Full-Stack Software Engineer",
+  metaDescription = "I’m Perry Smith-Moss, a full-stack software engineer building Vordian, a tool for fitness coaches. Explore my projects, experience and writing.",
+  metaKeywords = "perrysmithmoss, Perry Smith-Moss, Web Developer, Software Developer, Full-Stack Software Engineer, Web Development, Developer Portfolio, Portfolio",
   metaRobots = "index, follow",
   ogType = "website",
   canonicalLink = "https://perrysmithmoss.com",

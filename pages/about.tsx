@@ -11,7 +11,7 @@ const About: NextPage<AboutProps> = ({}) => {
     <>
       <SEO
         metaTitle="About | Perry Smith-Moss"
-        metaDescription="I’m Perry, a software engineer building Vordian. Read about my work at Meadow Vale Foods and WhoCanFixMyCar, and the projects I’m building now."
+        metaDescription="I’m Perry, a full-stack software engineer building Vordian. Read about my work at Meadow Vale Foods and WhoCanFixMyCar, and the projects I’m building now."
         canonicalLink="https://perrysmithmoss.com/about"
         ogUrl="https://perrysmithmoss.com/about"
       />

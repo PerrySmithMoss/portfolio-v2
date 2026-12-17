@@ -20,7 +20,7 @@ export const AboutMe: React.FC<AboutMeProps> = ({}) => {
         <div className={styles.aboutMeContainer}>
           <div>
             <p>
-              I’m Perry, a software engineer. I also go by Pez. I enjoy
+              I’m Perry, a full-stack software engineer. I also go by Pez. I enjoy
               taking an idea and working through the details that turn it into
               useful software.
             </p>
